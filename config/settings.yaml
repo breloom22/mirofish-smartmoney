@@ -1,0 +1,47 @@
+polling:
+  hedge_fund_interval_sec: 300      # 5min
+  market_maker_interval_sec: 900    # 15min
+  etf_interval_sec: 3600            # 1h (flow is daily)
+  onchain_interval_sec: 900         # 15min
+
+simulation:
+  num_runs: 5                       # consensus runs
+  max_rounds: 5                     # OASIS rounds per run
+  num_agents: 23                    # total agent presets
+  llm_model: "deepseek-chat"
+  llm_base_url: "https://api.deepseek.com/v1"
+
+graphiti:
+  neo4j_url: "bolt://localhost:7687"
+  neo4j_user: "neo4j"
+  neo4j_password: "${NEO4J_PASSWORD}"
+  internal_llm_provider: "openai"
+  internal_llm_model: "gpt-4o-mini"
+
+scheduler:
+  regular_interval_sec: 3600        # 1h
+  option_expiry_interval_sec: 900   # 15min when near expiry
+  option_expiry_hours_before: 48
+  trigger_check_interval_sec: 300   # 5min
+
+triggers:
+  oi_change_threshold_pct: 8.0
+  liquidation_volume_threshold: 50000000  # $50M
+  stablecoin_depeg_threshold_pct: 0.5
+
+risk_levels:
+  cascade_thresholds: [0.2, 0.3, 0.5, 0.7]
+  direction_thresholds: [0.3, 0.5]
+
+alerts:
+  telegram_bot_token: "${TELEGRAM_BOT_TOKEN}"
+  telegram_chat_id: "${TELEGRAM_CHAT_ID}"
+  risk_alert_threshold: 4
+
+calibration:
+  cascade_factor: 0.417          # from backtest: multiply raw cascade_prob by this
+  # After applying factor, use this threshold to decide cascade yes/no
+  # Backtest optimal: 0.1 (F1=0.59), but post-fix thresholds may differ
+
+cost_limits:
+  daily_llm_budget_usd: 5.0

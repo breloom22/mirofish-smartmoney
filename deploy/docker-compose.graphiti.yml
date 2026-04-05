@@ -1,0 +1,49 @@
+# Graphiti + Neo4j for MiroFish Smart Money
+# Usage: docker compose -f deploy/docker-compose.graphiti.yml up -d
+
+services:
+  neo4j:
+    image: neo4j:5.26.2
+    container_name: mirofish-neo4j
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:7474 || exit 1"]
+      interval: 1s
+      timeout: 10s
+      retries: 10
+      start_period: 3s
+    ports:
+      - "7474:7474"   # HTTP Browser
+      - "7687:7687"   # Bolt
+    volumes:
+      - neo4j_data:/data
+    environment:
+      - NEO4J_AUTH=neo4j/${NEO4J_PASSWORD:-mirofish2026}
+      - NEO4J_PLUGINS=["apoc"]
+    restart: unless-stopped
+
+  graphiti:
+    build:
+      context: ../graphiti-server
+    container_name: mirofish-graphiti
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/healthcheck')"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+    depends_on:
+      neo4j:
+        condition: service_healthy
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      - NEO4J_URI=bolt://neo4j:7687
+      - NEO4J_USER=neo4j
+      - NEO4J_PASSWORD=${NEO4J_PASSWORD:-mirofish2026}
+      - PORT=8000
+      - db_backend=neo4j
+    restart: unless-stopped
+
+volumes:
+  neo4j_data:

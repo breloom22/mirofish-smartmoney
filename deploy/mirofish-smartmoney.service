@@ -1,0 +1,20 @@
+[Unit]
+Description=MiroFish Smart Money Simulation Scheduler
+After=network.target docker.service
+Wants=docker.service
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/mirofish-smartmoney
+ExecStart=/home/ubuntu/mirofish-smartmoney/backend/.venv/bin/python -m orchestrator.scheduler
+Restart=always
+RestartSec=30
+StandardOutput=journal
+StandardError=journal
+Environment=PYTHONIOENCODING=utf-8
+Environment=PYTHONUTF8=1
+EnvironmentFile=/home/ubuntu/mirofish-smartmoney/backend/.env
+
+[Install]
+WantedBy=multi-user.target

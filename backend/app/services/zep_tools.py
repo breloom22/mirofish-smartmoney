@@ -1,11 +1,7 @@
 """
-Zep检索工具服务
-封装图谱搜索、节点读取、边查询等工具，供Report Agent使用
-
-核心检索工具（优化后）：
-1. InsightForge（深度洞察检索）- 最强大的混合检索，自动生成子问题并多维度检索
-2. PanoramaSearch（广度搜索）- 获取全貌，包括过期内容
-3. QuickSearch（简单搜索）- 快速检索
+Graph retrieval tools service (Graphiti adapter)
+Search, node/edge queries for Report Agent.
+Replaces Zep Cloud with self-hosted Graphiti + Neo4j.
 """
 
 import time
@@ -13,14 +9,13 @@ import json
 from typing import Dict, Any, List, Optional
 from dataclasses import dataclass, field
 
-from zep_cloud.client import Zep
-
 from ..config import Config
 from ..utils.logger import get_logger
 from ..utils.llm_client import LLMClient
+from ..utils.graphiti_client import get_graphiti_client
 from ..utils.zep_paging import fetch_all_nodes, fetch_all_edges
 
-logger = get_logger('mirofish.zep_tools')
+logger = get_logger('mirofish.graph_tools')
 
 
 @dataclass
@@ -422,14 +417,10 @@ class ZepToolsService:
     RETRY_DELAY = 2.0
     
     def __init__(self, api_key: Optional[str] = None, llm_client: Optional[LLMClient] = None):
-        self.api_key = api_key or Config.ZEP_API_KEY
-        if not self.api_key:
-            raise ValueError("ZEP_API_KEY 未配置")
-        
-        self.client = Zep(api_key=self.api_key)
-        # LLM客户端用于InsightForge生成子问题
+        # api_key param kept for backward compatibility but ignored
+        self.client = get_graphiti_client()
         self._llm_client = llm_client
-        logger.info("ZepToolsService 初始化完成")
+        logger.info("ZepToolsService initialized (Graphiti backend)")
     
     @property
     def llm(self) -> LLMClient:
@@ -485,18 +476,22 @@ class ZepToolsService:
         """
         logger.info(f"图谱搜索: graph_id={graph_id}, query={query[:50]}...")
         
-        # 尝试使用Zep Cloud Search API
+        # Use Graphiti search
         try:
-            search_results = self._call_with_retry(
-                func=lambda: self.client.graph.search(
+            search_results_raw = self._call_with_retry(
+                func=lambda: self.client.search(
                     graph_id=graph_id,
                     query=query,
                     limit=limit,
-                    scope=scope,
-                    reranker="cross_encoder"
                 ),
-                operation_name=f"图谱搜索(graph={graph_id})"
+                operation_name=f"graph_search(graph={graph_id})"
             )
+            # Wrap in a namespace-like object for compatibility
+            class _SearchResults:
+                def __init__(self, data):
+                    self.edges = data.get("edges", [])
+                    self.nodes = data.get("nodes", [])
+            search_results = _SearchResults(search_results_raw)
             
             facts = []
             edges = []
@@ -727,15 +722,15 @@ class ZepToolsService:
         
         try:
             node = self._call_with_retry(
-                func=lambda: self.client.graph.node.get(uuid_=node_uuid),
-                operation_name=f"获取节点详情(uuid={node_uuid[:8]}...)"
+                func=lambda: self.client.get_node(node_uuid),
+                operation_name=f"get_node_detail(uuid={node_uuid[:8]}...)"
             )
-            
+
             if not node:
                 return None
-            
+
             return NodeInfo(
-                uuid=getattr(node, 'uuid_', None) or getattr(node, 'uuid', ''),
+                uuid=node.uuid_,
                 name=node.name or "",
                 labels=node.labels or [],
                 summary=node.summary or "",

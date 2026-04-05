@@ -1,6 +1,7 @@
 """
-Zep图谱记忆更新服务
-将模拟中的Agent活动动态更新到Zep图谱中
+Graph Memory Updater Service (Graphiti adapter)
+Updates the knowledge graph with agent activities during simulation.
+Replaces Zep Cloud with self-hosted Graphiti + Neo4j.
 """
 
 import os
@@ -12,12 +13,11 @@ from dataclasses import dataclass
 from datetime import datetime
 from queue import Queue, Empty
 
-from zep_cloud.client import Zep
-
 from ..config import Config
 from ..utils.logger import get_logger
+from ..utils.graphiti_client import get_graphiti_client
 
-logger = get_logger('mirofish.zep_graph_memory_updater')
+logger = get_logger('mirofish.graph_memory_updater')
 
 
 @dataclass
@@ -230,19 +230,14 @@ class ZepGraphMemoryUpdater:
     
     def __init__(self, graph_id: str, api_key: Optional[str] = None):
         """
-        初始化更新器
-        
+        Initialize the updater.
+
         Args:
-            graph_id: Zep图谱ID
-            api_key: Zep API Key（可选，默认从配置读取）
+            graph_id: Graph group ID
+            api_key: Ignored (kept for backward compatibility)
         """
         self.graph_id = graph_id
-        self.api_key = api_key or Config.ZEP_API_KEY
-        
-        if not self.api_key:
-            raise ValueError("ZEP_API_KEY未配置")
-        
-        self.client = Zep(api_key=self.api_key)
+        self.client = get_graphiti_client()
         
         # 活动队列
         self._activity_queue: Queue = Queue()
@@ -405,10 +400,10 @@ class ZepGraphMemoryUpdater:
         # 带重试的发送
         for attempt in range(self.MAX_RETRIES):
             try:
-                self.client.graph.add(
+                self.client.add_text(
                     graph_id=self.graph_id,
-                    type="text",
-                    data=combined_text
+                    text=combined_text,
+                    source_description="simulation_activity"
                 )
                 
                 self._total_sent += 1

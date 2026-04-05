@@ -1,203 +1,271 @@
-<div align="center">
+# MiroFish Smart Money
 
-<img src="./static/image/MiroFish_logo_compressed.jpeg" alt="MiroFish Logo" width="75%"/>
+**BTC Institutional Behavior Simulation + Cascade Risk Prediction Engine**
 
-<a href="https://trendshift.io/repositories/16144" target="_blank"><img src="https://trendshift.io/api/badge/repositories/16144" alt="666ghj%2FMiroFish | Trendshift" style="width: 250px; height: 55px;" width="250" height="55"/></a>
+A fork of [MiroFish](https://github.com/666ghj/MiroFish) open-source multi-agent engine, customized to simulate **structurally forced behaviors** of large crypto institutions in BTC/ETH futures markets and detect cascade liquidation risks in advance.
 
-简洁通用的群体智能引擎，预测万物
-</br>
-<em>A Simple and Universal Swarm Intelligence Engine, Predicting Anything</em>
+---
 
-<a href="https://www.shanda.com/" target="_blank"><img src="./static/image/shanda_logo.png" alt="666ghj%2MiroFish | Shanda" height="40"/></a>
+## Core Thesis
 
-[![GitHub Stars](https://img.shields.io/github/stars/666ghj/MiroFish?style=flat-square&color=DAA520)](https://github.com/666ghj/MiroFish/stargazers)
-[![GitHub Watchers](https://img.shields.io/github/watchers/666ghj/MiroFish?style=flat-square)](https://github.com/666ghj/MiroFish/watchers)
-[![GitHub Forks](https://img.shields.io/github/forks/666ghj/MiroFish?style=flat-square)](https://github.com/666ghj/MiroFish/network)
-[![Docker](https://img.shields.io/badge/Docker-Build-2496ED?style=flat-square&logo=docker&logoColor=white)](https://hub.docker.com/)
-[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/666ghj/MiroFish)
+> Large institutions are predictable *because* of their size.
 
-[![Discord](https://img.shields.io/badge/Discord-Join-5865F2?style=flat-square&logo=discord&logoColor=white)](http://discord.gg/ePf5aPaHnA)
-[![X](https://img.shields.io/badge/X-Follow-000000?style=flat-square&logo=x&logoColor=white)](https://x.com/mirofish_ai)
-[![Instagram](https://img.shields.io/badge/Instagram-Follow-E4405F?style=flat-square&logo=instagram&logoColor=white)](https://www.instagram.com/mirofish_ai/)
+Institutions like JPM and DE Shaw have limited freedom of movement due to AUM scale, risk limits, and regulatory constraints. By modeling this **structural rigidity** with 23 AI agents, we can reverse-engineer *when*, *under what conditions*, and *in which direction* they are forced to move.
 
-[English](./README-EN.md) | [中文文档](./README.md)
+---
 
-</div>
+## Architecture
 
-## ⚡ 项目概述
-
-**MiroFish** 是一款基于多智能体技术的新一代 AI 预测引擎。通过提取现实世界的种子信息（如突发新闻、政策草案、金融信号），自动构建出高保真的平行数字世界。在此空间内，成千上万个具备独立人格、长期记忆与行为逻辑的智能体进行自由交互与社会演化。你可透过「上帝视角」动态注入变量，精准推演未来走向——**让未来在数字沙盘中预演，助决策在百战模拟后胜出**。
-
-> 你只需：上传种子材料（数据分析报告或者有趣的小说故事），并用自然语言描述预测需求</br>
-> MiroFish 将返回：一份详尽的预测报告，以及一个可深度交互的高保真数字世界
-
-### 我们的愿景
-
-MiroFish 致力于打造映射现实的群体智能镜像，通过捕捉个体互动引发的群体涌现，突破传统预测的局限：
-
-- **于宏观**：我们是决策者的预演实验室，让政策与公关在零风险中试错
-- **于微观**：我们是个人用户的创意沙盘，无论是推演小说结局还是探索脑洞，皆可有趣、好玩、触手可及
-
-从严肃预测到趣味仿真，我们让每一个如果都能看见结果，让预测万物成为可能。
-
-## 🌐 在线体验
-
-欢迎访问在线 Demo 演示环境，体验我们为你准备的一次关于热点舆情事件的推演预测：[mirofish-live-demo](https://666ghj.github.io/mirofish-demo/)
-
-## 📸 系统截图
-
-<div align="center">
-<table>
-<tr>
-<td><img src="./static/image/Screenshot/运行截图1.png" alt="截图1" width="100%"/></td>
-<td><img src="./static/image/Screenshot/运行截图2.png" alt="截图2" width="100%"/></td>
-</tr>
-<tr>
-<td><img src="./static/image/Screenshot/运行截图3.png" alt="截图3" width="100%"/></td>
-<td><img src="./static/image/Screenshot/运行截图4.png" alt="截图4" width="100%"/></td>
-</tr>
-<tr>
-<td><img src="./static/image/Screenshot/运行截图5.png" alt="截图5" width="100%"/></td>
-<td><img src="./static/image/Screenshot/运行截图6.png" alt="截图6" width="100%"/></td>
-</tr>
-</table>
-</div>
-
-## 🎬 演示视频
-
-### 1. 武汉大学舆情推演预测 + MiroFish项目讲解
-
-<div align="center">
-<a href="https://www.bilibili.com/video/BV1VYBsBHEMY/" target="_blank"><img src="./static/image/武大模拟演示封面.png" alt="MiroFish Demo Video" width="75%"/></a>
-
-点击图片查看使用微舆BettaFish生成的《武大舆情报告》进行预测的完整演示视频
-</div>
-
-### 2. 《红楼梦》失传结局推演预测
-
-<div align="center">
-<a href="https://www.bilibili.com/video/BV1cPk3BBExq" target="_blank"><img src="./static/image/红楼梦模拟推演封面.jpg" alt="MiroFish Demo Video" width="75%"/></a>
-
-点击图片查看基于《红楼梦》前80回数十万字，MiroFish深度预测失传结局
-</div>
-
-> **金融方向推演预测**、**时政要闻推演预测**等示例陆续更新中...
-
-## 🔄 工作流程
-
-1. **图谱构建**：现实种子提取 & 个体与群体记忆注入 & GraphRAG构建
-2. **环境搭建**：实体关系抽取 & 人设生成 & 环境配置Agent注入仿真参数
-3. **开始模拟**：双平台并行模拟 & 自动解析预测需求 & 动态更新时序记忆
-4. **报告生成**：ReportAgent拥有丰富的工具集与模拟后环境进行深度交互
-5. **深度互动**：与模拟世界中的任意一位进行对话 & 与ReportAgent进行对话
-
-## 🚀 快速开始
-
-### 一、源码部署（推荐）
-
-#### 前置要求
-
-| 工具 | 版本要求 | 说明 | 安装检查 |
-|------|---------|------|---------|
-| **Node.js** | 18+ | 前端运行环境，包含 npm | `node -v` |
-| **Python** | ≥3.11, ≤3.12 | 后端运行环境 | `python --version` |
-| **uv** | 最新版 | Python 包管理器 | `uv --version` |
-
-#### 1. 配置环境变量
-
-```bash
-# 复制示例配置文件
-cp .env.example .env
-
-# 编辑 .env 文件，填入必要的 API 密钥
+```
+[Data Collection]  ->  [Seed Document]  ->  [Multi-Agent Simulation]  ->  [Signal Extraction]  ->  [Alerts]
+ Binance               MarketSnapshot      23 Agents                    Direction Score        Telegram
+ Deribit               -> Text Conversion   OASIS Engine (5 rounds)     Cascade Probability    Risk Alert
+ DeFiLlama             Regime Classifier    GraphRAG + Graphiti         Risk Level 1~5
+ CoinGecko                                  N-run Consensus
 ```
 
-**必需的环境变量：**
+---
 
+## Agents (23 total)
+
+| Type | Count | Role | Key Forced Rules |
+|------|-------|------|-----------------|
+| **Hedge Fund** | 10 | Leveraged institution sim | Forced 50% liquidation at -5/-8/-12% drawdown, leverage cap 2x/3x/5x |
+| **Market Maker** | 5 | Options delta hedger | Delta-neutral within +/-$5M, gamma sign dictates trend amplification/dampening |
+| **Passive ETF** | 3 | IBIT/FBTC/GBTC operators | Mechanical spot buy/sell matching net inflow/outflow, no discretion |
+| **On-chain Protocol** | 5 | Aave/Compound/Maker liquidation engines | Instant liquidation at Health Factor < 1.0, protocol-specific penalties |
+
+---
+
+## Signal Output
+
+```json
+{
+  "direction_score": -0.32,
+  "cascade_probability": 0.72,
+  "risk_level": 4,
+  "dominant_cascade_path": "leverage_liquidation",
+  "agent_actions": {
+    "hedge_fund":   { "action": "forced_deleverage", "magnitude": "medium" },
+    "market_maker": { "action": "neutral",           "magnitude": "none" },
+    "etf":          { "action": "inflow_buying",     "magnitude": "high" },
+    "onchain":      { "action": "liquidation_active", "magnitude": "medium" }
+  }
+}
+```
+
+---
+
+## Cascade Paths
+
+### 1. Leverage Liquidation Cascade (Downside Acceleration)
+```
+Price drop -> Hedge fund drawdown limit -> 50% forced liquidation -> Market sell
+  -> Further price drop -> On-chain HF < 1.0 -> Collateral liquidation sell
+    -> Further price drop -> Market maker negative gamma -> Trend-following hedge sell -> Acceleration
+```
+
+### 2. Options Expiry Convergence
+```
+48h before expiry -> Max Pain convergence -> Post-expiry gamma release -> Volatility explosion
+```
+
+### 3. ETF Outflow Cascade
+```
+Large ETF outflow -> Spot sell -> Futures basis compression -> Carry trade unwind triggered
+```
+
+---
+
+## Project Structure
+
+```
+mirofish-smartmoney/
+├── data_collector/          # 4-source data collection (Binance, Deribit, DeFiLlama, CoinGecko)
+│   ├── hedge_fund_data.py   #   Funding rate, OI, forced liquidations, L/S ratio, CME basis
+│   ├── market_maker_data.py #   Options OI, Max Pain, PCR, gamma concentration, ATM IV
+│   ├── etf_data.py          #   ETF net flow, GBTC premium
+│   ├── onchain_data.py      #   Liquidation levels, TVL, stablecoin depeg
+│   ├── aggregator.py        #   MarketSnapshot unified dataclass
+│   └── storage.py           #   SQLite storage (7-day retention)
+├── seed_generator/          # Numeric -> text seed document conversion
+│   ├── templates.py         #   Jinja2 templates (market status / structural relations / questions)
+│   ├── regime_classifier.py #   Funding/IV/flow/OI/gamma/leverage regime classification
+│   ├── generator.py         #   MarketSnapshot -> seed document generation
+│   └── validator.py         #   Required entity validation, N/A flooding detection
+├── agent_presets/           # 23 agent presets
+│   ├── presets.py           #   Agent definitions with ABSOLUTE RULES injected
+│   └── preset_loader.py    #   OASIS CSV/JSON conversion
+├── signal_extractor/        # Simulation output -> trading signals
+│   ├── report_parser.py     #   LLM parsing (Method A) + keyword fallback (Method B)
+│   ├── direction_scorer.py  #   Weighted-average direction score by agent type
+│   ├── cascade_estimator.py #   Cross-reference based cascade probability
+│   ├── risk_classifier.py   #   5-level risk matrix
+│   └── multi_run.py         #   N-run consensus execution
+├── orchestrator/            # Scheduler + pipeline
+│   ├── pipeline.py          #   Full pipeline: collect -> seed -> N-sim -> signal -> alert
+│   ├── scheduler.py         #   APScheduler (hourly / trigger / expiry proximity)
+│   └── trigger_detector.py  #   OI +/-8%, liquidation $50M, stablecoin depeg
+├── backtest/                # Historical event backtesting
+│   ├── runner.py            #   Backtest execution engine
+│   ├── historical_fetcher.py#   Historical data retrieval
+│   ├── calibration.py       #   Parameter calibration
+│   └── report_generator.py  #   Backtest report generation
+├── monitoring/              # Alerts + health check
+│   ├── alerts.py            #   Telegram bot alerts
+│   └── health_check.py      #   Signal/data freshness, Neo4j status
+├── config/settings.yaml     # Global configuration
+├── deploy/                  # Deployment
+│   ├── docker-compose.graphiti.yml   # Neo4j + Graphiti containers
+│   ├── mirofish-smartmoney.service   # systemd service
+│   └── setup.sh                      # Deployment script
+├── backend/                 # MiroFish original fork (with Graphiti adapter)
+├── frontend/                # Vue.js web dashboard
+├── graphiti-server/         # Graphiti (Zep) - knowledge graph memory
+├── tests/                   # Test suite
+└── run_smartmoney_simulation.py  # Standalone simulation runner
+```
+
+---
+
+## Tech Stack
+
+| Component | Technology |
+|-----------|-----------|
+| Simulation Engine | MiroFish (OASIS-based multi-agent) |
+| Agent Memory | Graphiti self-hosted + Neo4j (replaces Zep Cloud) |
+| App LLM | DeepSeek `deepseek-chat` |
+| Graphiti Internal LLM | OpenAI `gpt-4o-mini` (Structured Output required) |
+| Embedding | OpenAI `text-embedding-3-small` |
+| Scheduler | APScheduler (1h regular / 5min trigger check / 15min expiry proximity) |
+| Alerts | Telegram Bot API |
+| Data Storage | SQLite (7-day snapshot retention) |
+| Deployment | Docker Compose + Windows Task Scheduler |
+
+---
+
+## Quick Start
+
+### Prerequisites
+
+- Python >= 3.11, <= 3.12
+- Node.js 18+
+- Docker & Docker Compose (for Graphiti/Neo4j)
+- API Keys: OpenAI (embedding required), DeepSeek (app LLM)
+
+### 1. Environment Setup
+
+```bash
+cd mirofish-smartmoney
+cp backend/.env.example backend/.env  # or create manually
+```
+
+Edit `backend/.env`:
 ```env
-# LLM API配置（支持 OpenAI SDK 格式的任意 LLM API）
-# 推荐使用阿里百炼平台qwen-plus模型：https://bailian.console.aliyun.com/
-# 注意消耗较大，可先进行小于40轮的模拟尝试
-LLM_API_KEY=your_api_key
-LLM_BASE_URL=https://dashscope.aliyuncs.com/compatible-mode/v1
-LLM_MODEL_NAME=qwen-plus
+# App LLM (DeepSeek)
+LLM_API_KEY=sk-deepseek-xxxxx
+LLM_BASE_URL=https://api.deepseek.com/v1
+LLM_MODEL_NAME=deepseek-chat
 
-# Zep Cloud 配置
-# 每月免费额度即可支撑简单使用：https://app.getzep.com/
-ZEP_API_KEY=your_zep_api_key
+# Embedding + Graphiti Internal (OpenAI)
+OPENAI_API_KEY=sk-xxxxx
+
+# Alerts (optional)
+TELEGRAM_BOT_TOKEN=your_token
+TELEGRAM_CHAT_ID=your_chat_id
 ```
 
-#### 2. 安装依赖
+### 2. Clone Graphiti Server
 
 ```bash
-# 一键安装所有依赖（根目录 + 前端 + 后端）
+git clone https://github.com/getzep/graphiti.git graphiti-server
+```
+
+### 3. Start Graphiti + Neo4j
+
+```bash
+docker compose -f deploy/docker-compose.graphiti.yml up -d
+```
+
+### 4. Install Dependencies & Run
+
+```bash
 npm run setup:all
-```
-
-或者分步安装：
-
-```bash
-# 安装 Node 依赖（根目录 + 前端）
-npm run setup
-
-# 安装 Python 依赖（后端，自动创建虚拟环境）
-npm run setup:backend
-```
-
-#### 3. 启动服务
-
-```bash
-# 同时启动前后端（在项目根目录执行）
 npm run dev
 ```
 
-**服务地址：**
-- 前端：`http://localhost:3000`
-- 后端 API：`http://localhost:5001`
-
-**单独启动：**
+### 5. Run Simulation Directly
 
 ```bash
-npm run backend   # 仅启动后端
-npm run frontend  # 仅启动前端
+python run_smartmoney_simulation.py
 ```
 
-### 二、Docker 部署
+Signal output is written to `signals/latest.json`.
+
+---
+
+## Scheduler
+
+The orchestrator runs 3 parallel schedules:
+
+| Schedule | Interval | Trigger Condition |
+|----------|----------|-------------------|
+| Regular | 1 hour | Every hour on the hour |
+| Event Trigger | 5 min check | OI +/-8%, liquidation $50M, stablecoin depeg |
+| Expiry Proximity | 15 min | Activates 48h before options expiry |
 
 ```bash
-# 1. 配置环境变量（同源码部署）
-cp .env.example .env
-
-# 2. 拉取镜像并启动
-docker compose up -d
+python -m orchestrator.scheduler
 ```
 
-默认会读取根目录下的 `.env`，并映射端口 `3000（前端）/5001（后端）`
+---
 
-> 在 `docker-compose.yml` 中已通过注释提供加速镜像地址，可按需替换
+## LLM Cost
 
-## 📬 更多交流
+| Purpose | Model | Note |
+|---------|-------|------|
+| OASIS Simulation | DeepSeek `deepseek-chat` | Highest token consumption |
+| Signal Parsing | DeepSeek `deepseek-chat` | 4 calls per run |
+| Graphiti Entity Extraction | OpenAI `gpt-4o-mini` | Structured Output required |
+| Embedding | OpenAI `text-embedding-3-small` | Very low cost |
 
-<div align="center">
-<img src="./static/image/QQ群.png" alt="QQ交流群" width="60%"/>
-</div>
+**Pipeline per run:** ~$0.15 (5 simulation runs x 5 rounds x 23 agents)
 
-&nbsp;
+**Estimated monthly cost:** $35~120 depending on execution frequency.
 
-MiroFish团队长期招募全职/实习，如果你对多Agent应用感兴趣，欢迎投递简历至：**mirofish@shanda.com**
+---
 
-## 📄 致谢
+## Current Status
 
-**MiroFish 得到了盛大集团的战略支持和孵化！**
+- **Phase 0~5**: Complete (~4,100 lines custom Python)
+- **Phase 6** (Paper trading + calibration): In progress
+- Agent rule compliance: 90%+
+- Cascade patterns emerging spontaneously in simulations
 
-MiroFish 的仿真引擎由 **[OASIS](https://github.com/camel-ai/oasis)** 驱动，我们衷心感谢 CAMEL-AI 团队的开源贡献！
+### Calibration Needed
+1. **Cascade Probability correction** - currently 1.0 in all runs due to LLM herd bias; `cascade_factor: 0.417` applied as interim fix
+2. **Direction Score threshold validation** against real price movements
+3. **Agent type weight optimization**
 
-## 📈 项目统计
+---
 
-<a href="https://www.star-history.com/#666ghj/MiroFish&type=date&legend=top-left">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=666ghj/MiroFish&type=date&theme=dark&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=666ghj/MiroFish&type=date&legend=top-left" />
-   <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=666ghj/MiroFish&type=date&legend=top-left" />
- </picture>
-</a>
+## Data Sources
+
+| Source | Status | Note |
+|--------|--------|------|
+| Binance Funding/OI/L-S | OK | `allForceOrders` returns 400 (VPN required) |
+| Deribit Options | OK | Max Pain, PCR, IV collection |
+| DeFiLlama TVL | OK | Liquidations endpoint intermittent 500 |
+| CoinGecko Stablecoins | OK | Within 10K monthly call limit |
+
+---
+
+## License
+
+AGPL-3.0 - Following the original MiroFish license.
+
+## Acknowledgments
+
+- [MiroFish](https://github.com/666ghj/MiroFish) - Base multi-agent simulation engine
+- [Graphiti](https://github.com/getzep/graphiti) - Knowledge graph memory for agents
+- [OASIS](https://github.com/camel-ai/oasis) - Social simulation framework
